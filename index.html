@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>novaX — Premium Software</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--bg3:#141414;
+  --red:#e8192c;--red-dim:rgba(232,25,44,0.15);--red-border:rgba(232,25,44,0.25);
+  --white:#f0f0f0;--grey:#777;--grey2:#2a2a2a;--border:#1a1a1a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Syne',sans-serif;overflow-x:hidden}
+
+/* ─── INTRO ─────────────────────────────────── */
+#intro{
+  position:fixed;inset:0;z-index:9999;
+  background:#050505;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+
+.intro-logo{
+  display:flex;align-items:center;gap:0;
+  font-family:'Syne',sans-serif;font-size:clamp(48px,10vw,96px);font-weight:800;
+  letter-spacing:-2px;
+  opacity:0;transform:scale(.85);
+  animation:introLogo .7s cubic-bezier(.2,0,.1,1) .3s forwards;
+}
+.intro-logo .n{color:var(--white)}
+.intro-logo .x-letter{
+  color:var(--red);position:relative;
+  text-shadow:0 0 40px rgba(232,25,44,.6),0 0 80px rgba(232,25,44,.3);
+}
+@keyframes introLogo{to{opacity:1;transform:scale(1)}}
+
+.intro-tagline{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:5px;
+  color:var(--grey);text-transform:uppercase;
+  margin-top:20px;
+  opacity:0;animation:fadeUp .5s .9s forwards;
+}
+
+.intro-bar-wrap{
+  margin-top:48px;width:200px;height:1px;background:var(--border);position:relative;overflow:hidden;
+  opacity:0;animation:fadeUp .4s 1s forwards;
+}
+.intro-bar{
+  position:absolute;top:0;left:0;height:100%;width:0;background:var(--red);
+  animation:barFill 1.2s cubic-bezier(.4,0,.2,1) 1.1s forwards;
+  box-shadow:0 0 12px var(--red);
+}
+@keyframes barFill{to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Red flash + reveal */
+.intro-flash{
+  position:absolute;inset:0;background:var(--red);
+  opacity:0;pointer-events:none;
+  animation:flash .4s 2.4s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes flash{0%{opacity:0}40%{opacity:.15}100%{opacity:0}}
+
+/* ─── NOISE TEXTURE ────────────────────────── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.03;
+}
+
+/* ─── RED GLOW BG ──────────────────────────── */
+.bg-glow{
+  position:fixed;top:-20%;left:50%;transform:translateX(-50%);
+  width:800px;height:400px;
+  background:radial-gradient(ellipse,rgba(232,25,44,.06) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+  animation:glowPulse 6s ease-in-out infinite alternate;
+}
+@keyframes glowPulse{0%{opacity:.6;transform:translateX(-50%) scale(1)}100%{opacity:1;transform:translateX(-50%) scale(1.1)}}
+
+/* ─── NAV ──────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:800;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 52px;
+  background:rgba(8,8,8,.92);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+/* animated red underline */
+nav::after{
+  content:'';position:absolute;bottom:-1px;left:0;width:0;height:1px;
+  background:var(--red);box-shadow:0 0 12px var(--red);
+  animation:navLine 2.6s 2.8s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes navLine{to{width:100%}}
+
+.logo{
+  display:flex;align-items:center;
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:800;letter-spacing:-1px;
+  position:relative;
+}
+.logo .nova-part{color:var(--white);transition:letter-spacing .3s}
+.logo .x-part{
+  color:var(--red);
+  text-shadow:0 0 20px rgba(232,25,44,.5);
+  position:relative;
+}
+.logo:hover .nova-part{letter-spacing:1px}
+/* logo bracket decorations */
+.logo::before,.logo::after{
+  font-family:'DM Mono',monospace;font-size:12px;font-weight:300;
+  color:rgba(232,25,44,.3);transition:color .3s;
+}
+.logo::before{content:'[';margin-right:4px}
+.logo::after{content:']';margin-left:4px}
+.logo:hover::before,.logo:hover::after{color:var(--red)}
+
+.nav-links{display:flex;gap:36px}
+.nav-link{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;
+  color:var(--grey);text-decoration:none;text-transform:uppercase;
+  transition:color .2s;position:relative;
+}
+.nav-link::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+  background:var(--red);transition:width .25s;
+}
+.nav-link:hover{color:var(--white)}.nav-link:hover::after{width:100%}
+
+.nav-status{
+  display:flex;align-items:center;gap:8px;
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;
+  color:var(--red);text-transform:uppercase;
+  padding:7px 16px;border:1px solid var(--red-border);
+  background:rgba(232,25,44,.04);
+}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+
+/* ─── HERO ─────────────────────────────────── */
+.hero{
+  position:relative;z-index:1;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:100px 24px 80px;overflow:hidden;
+}
+/* diagonal accent line */
+.hero::before{
+  content:'';position:absolute;
+  top:0;right:15%;width:1px;height:100%;
+  background:linear-gradient(to bottom,transparent,rgba(232,25,44,.12) 30%,rgba(232,25,44,.12) 70%,transparent);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  top:0;left:20%;width:1px;height:100%;
+  background:linear-gradient(to bottom,transparent,rgba(255,255,255,.03) 30%,rgba(255,255,255,.03) 70%,transparent);
+  pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:5px;
+  color:var(--red);text-transform:uppercase;
+  margin-bottom:32px;
+  opacity:0;animation:slideUp .7s .1s forwards;
+  display:flex;align-items:center;gap:16px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:1px;background:var(--red-border)}
+
+.hero-h1{
+  font-size:clamp(80px,16vw,200px);font-weight:800;
+  line-height:.85;text-align:center;letter-spacing:-6px;
+  opacity:0;animation:slideUp .8s .25s forwards;
+}
+.hero-h1 .nova{
+  display:block;color:var(--white);
+  position:relative;
+}
+.hero-h1 .nx{
+  display:block;
+  -webkit-text-stroke:2px var(--red);color:transparent;
+  text-shadow:0 0 120px rgba(232,25,44,.2);
+  animation:strokePulse 4s ease-in-out infinite alternate;
+}
+@keyframes strokePulse{0%{text-shadow:0 0 80px rgba(232,25,44,.15)}100%{text-shadow:0 0 180px rgba(232,25,44,.35)}}
+
+.hero-sub{
+  margin-top:32px;
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:4px;
+  color:var(--grey);text-transform:uppercase;text-align:center;
+  opacity:0;animation:slideUp .7s .45s forwards;
+}
+.hero-sub b{color:var(--red);font-weight:400}
+
+.hero-btns{
+  margin-top:52px;display:flex;gap:14px;
+  opacity:0;animation:slideUp .7s .6s forwards;
+}
+.btn-red{
+  padding:15px 40px;background:var(--red);color:#fff;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;
+  border:none;cursor:pointer;text-transform:uppercase;
+  position:relative;overflow:hidden;transition:transform .2s;
+}
+.btn-red::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.btn-red:hover{transform:translateY(-2px)}.btn-red:hover::before{opacity:1}
+.btn-red:active{transform:translateY(0)}
+
+.btn-out{
+  padding:15px 40px;background:transparent;color:var(--grey);
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;
+  border:1px solid var(--border);cursor:pointer;text-transform:uppercase;
+  transition:all .25s;
+}
+.btn-out:hover{border-color:var(--grey2);color:var(--white);background:rgba(255,255,255,.02)}
+
+/* scroll cue */
+.scroll-cue{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeIn .8s 1.2s forwards;
+}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--red),transparent);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.scroll-txt{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:rgba(232,25,44,.4);text-transform:uppercase}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ─── STATS ────────────────────────────────── */
+.stats{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.stat{padding:28px 20px;text-align:center;border-right:1px solid var(--border);position:relative;overflow:hidden}
+.stat::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(232,25,44,.03),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.stat:hover::before{opacity:1}
+.stat:last-child{border-right:none}
+.sn{font-size:28px;font-weight:800;color:var(--white);display:block;margin-bottom:4px}
+.sn.r{color:var(--red);text-shadow:0 0 20px rgba(232,25,44,.3)}
+.sl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--grey);text-transform:uppercase}
+
+/* ─── SECTION ──────────────────────────────── */
+.section{position:relative;z-index:1;padding:80px 52px 0;max-width:1400px;margin:0 auto}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:48px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.sec-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--red);letter-spacing:2px}
+.sec-title{font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--white)}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* ─── PRODUCT CARDS ────────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1px;background:var(--border);margin-bottom:80px}
+.card{
+  background:var(--bg);display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  transition:background .3s,transform .3s cubic-bezier(.2,0,.1,1);
+  transform-origin:center bottom;
+}
+.card:hover{background:var(--bg2);transform:translateY(-2px)}
+/* top accent bar */
+.card-bar{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),rgba(232,25,44,.3));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 10px rgba(232,25,44,.4);
+}
+.card:hover .card-bar{transform:scaleX(1)}
+/* red corner glow on hover */
+.card::after{
+  content:'';position:absolute;top:0;left:0;
+  width:80px;height:80px;
+  background:radial-gradient(ellipse at top left,rgba(232,25,44,.08),transparent 70%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.card:hover::after{opacity:1}
+
+.card-body{padding:32px;flex:1}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}
+.card-icon{
+  width:48px;height:48px;background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  border:1px solid var(--border);transition:border-color .3s;
+}
+.card:hover .card-icon{border-color:var(--red-border)}
+.tag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;padding:5px 10px;text-transform:uppercase;border:1px solid}
+.tag-fw{color:var(--red);border-color:var(--red-border);background:rgba(232,25,44,.05)}
+.tag-pub{color:#aaa;border-color:var(--border);background:transparent}
+.tag-priv{color:var(--red);border-color:var(--red-border);background:rgba(232,25,44,.08)}
+.tag-hot{color:#f5a623;border-color:rgba(245,166,35,.35);background:rgba(245,166,35,.05)}
+.card-name{font-size:20px;font-weight:800;color:var(--white);margin-bottom:4px;letter-spacing:-.3px}
+.card-sub{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:16px}
+.card-desc{font-size:13px;line-height:1.7;color:var(--grey);margin-bottom:20px}
+.feats{display:flex;flex-direction:column;gap:9px}
+.feat{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:#999;line-height:1.4;transition:color .2s}
+.card:hover .feat{color:#bbb}
+.feat::before{content:'—';color:var(--red);flex-shrink:0;font-family:'DM Mono',monospace;font-size:11px;margin-top:1px}
+.feat.dim::before{color:var(--grey2)}
+
+.card-foot{
+  padding:20px 32px 28px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  transition:border-color .3s;
+}
+.card:hover .card-foot{border-top-color:rgba(232,25,44,.12)}
+.pl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;margin-bottom:2px}
+.pn{font-size:36px;font-weight:800;color:var(--white);line-height:1}
+.pn .c{font-size:18px;color:var(--grey);font-weight:400;margin-left:2px}
+.pn.r{color:var(--red);text-shadow:0 0 20px rgba(232,25,44,.3)}
+
+.buy-btn{
+  padding:13px 26px;background:transparent;
+  border:1px solid var(--red);color:var(--red);
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;
+  position:relative;overflow:hidden;white-space:nowrap;
+  transition:color .25s;
+}
+.buy-btn::before{
+  content:'';position:absolute;inset:0;background:var(--red);
+  transform:translateY(101%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  z-index:0;
+}
+.buy-btn span{position:relative;z-index:1}
+.buy-btn:hover{color:#fff}.buy-btn:hover::before{transform:translateY(0)}
+.buy-btn.gold{border-color:#f5a623;color:#f5a623}
+.buy-btn.gold::before{background:#f5a623}
+.buy-btn.gold:hover{color:#000}
+
+/* ─── TIER SELECTOR ────────────────────────── */
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:20px 0 0}
+.tier{
+  padding:14px;border:1px solid var(--border);background:transparent;
+  cursor:pointer;transition:all .2s;position:relative;
+}
+.tier:hover,.tier.sel{border-color:var(--red-border);background:rgba(232,25,44,.04)}
+.tier.sel{border-color:rgba(232,25,44,.4)}
+.tier.sel::after{content:'✓';position:absolute;top:8px;right:10px;font-size:10px;color:var(--red);font-family:'DM Mono',monospace}
+.tier-d{font-family:'DM Mono',monospace;font-size:11px;color:var(--white);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+.tier-p{font-size:22px;font-weight:800;color:var(--red)}
+.tier-p span{font-size:12px;color:var(--grey);font-weight:400}
+
+/* ─── SERVERS ──────────────────────────────── */
+.servers-sec{position:relative;z-index:1;padding:0 52px 100px;max-width:1400px;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 20px;background:var(--bg2);border:1px solid var(--border);
+  color:var(--grey);text-decoration:none;
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  transition:all .25s;position:relative;overflow:hidden;
+}
+.chip::before{content:'';position:absolute;inset:0;background:rgba(232,25,44,.04);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.chip:hover::before{transform:scaleX(1)}
+.chip:hover{border-color:var(--red-border);color:var(--white)}
+.chip-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:blink 2.5s ease-in-out infinite}
+
+/* ─── FOOTER ───────────────────────────────── */
+footer{
+  position:relative;z-index:1;
+  padding:28px 52px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.fl{font-size:16px;font-weight:800;display:flex;align-items:center}
+.fl .n2{color:var(--white)}
+.fl .x2{color:var(--red);text-shadow:0 0 16px rgba(232,25,44,.4)}
+.ft{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--grey)}
+
+/* ─── MODAL ─────────────────────────────────── */
+.overlay{
+  position:fixed;inset:0;background:rgba(4,4,4,.95);backdrop-filter:blur(20px);
+  z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg2);border:1px solid var(--border);
+  max-width:480px;width:100%;position:relative;overflow:hidden;
+  transform:translateY(24px) scale(.97);
+  transition:transform .35s cubic-bezier(.2,0,.1,1);
+}
+.overlay.open .modal{transform:none}
+.modal-rl{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),rgba(232,25,44,.3));box-shadow:0 0 12px var(--red)}
+.mhead{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.mtitle{font-size:15px;font-weight:700;color:var(--white)}
+.mclose{background:none;border:1px solid var(--border);color:var(--grey);font-size:14px;cursor:pointer;transition:all .2s;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.mclose:hover{border-color:var(--red);color:var(--red)}
+.mbody{padding:28px}
+.mprice{font-size:52px;font-weight:800;color:var(--red);line-height:1;margin-bottom:6px;text-shadow:0 0 30px rgba(232,25,44,.25)}
+.mprice span{font-size:22px;color:var(--grey);font-weight:400}
+.mdesc{font-family:'DM Mono',monospace;font-size:11px;color:var(--grey);line-height:1.6;margin-bottom:24px}
+.ilbl{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;margin-bottom:8px}
+.minput{
+  width:100%;background:var(--bg3);border:1px solid var(--border);border-bottom:1px solid #2a2a2a;
+  color:var(--white);padding:13px 14px;font-family:'DM Mono',monospace;font-size:13px;
+  outline:none;transition:border-color .2s,box-shadow .2s;margin-bottom:20px;
+}
+.minput:focus{border-bottom-color:var(--red);box-shadow:0 4px 20px rgba(232,25,44,.06)}
+.minput::placeholder{color:#2a2a2a}
+.ffbox{background:rgba(232,25,44,.04);border:1px solid var(--red-border);border-left:2px solid var(--red);padding:16px;margin-bottom:20px}
+.ffbox-t{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+.ffsteps{list-style:none;display:flex;flex-direction:column;gap:7px}
+.ffsteps li{font-family:'DM Mono',monospace;font-size:11px;color:#666;display:flex;gap:10px;line-height:1.5}
+.ffsteps li em{color:var(--red);font-style:normal;flex-shrink:0;min-width:14px;font-weight:700}
+.ffwarn{margin-top:10px;font-family:'DM Mono',monospace;font-size:10px;color:rgba(232,25,44,.5)}
+.ppbtn{
+  width:100%;padding:15px;background:linear-gradient(135deg,#003087,#0085cc);
+  border:none;color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:filter .2s,transform .1s;
+}
+.ppbtn:hover{filter:brightness(1.1)}.ppbtn:active{transform:scale(.99)}
+.mnote{margin-top:12px;text-align:center;font-family:'DM Mono',monospace;font-size:10px;color:#2a2a2a}
+.succ{padding:48px 28px;text-align:center}
+.si{font-size:52px;margin-bottom:16px;animation:popIn .35s cubic-bezier(.2,0,.1,1)}
+@keyframes popIn{from{transform:scale(0) rotate(-10deg)}to{transform:scale(1) rotate(0)}}
+.st{font-size:20px;font-weight:800;color:var(--red);margin-bottom:10px}
+.ss{font-family:'DM Mono',monospace;font-size:12px;color:var(--grey);line-height:1.7;margin-bottom:28px}
+.bback{background:none;border:none;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;color:var(--grey);cursor:pointer;text-transform:uppercase;transition:color .2s}
+.bback:hover{color:var(--white)}
+
+/* ─── REVEAL ───────────────────────────────── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,0,.1,1),transform .6s cubic-bezier(.2,0,.1,1)}
+.rv.vis{opacity:1;transform:none}
+
+/* ─── DISCORD NAV BTN ──────────────────────── */
+.discord-nav-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:7px 16px;
+  background:#5865F2;color:#fff;
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;
+  transition:background .2s,transform .15s;
+  border:1px solid rgba(88,101,242,.5);
+}
+.discord-nav-btn:hover{background:#4752c4;transform:translateY(-1px)}
+
+/* ─── PROOF SECTION ────────────────────────── */
+.proof-sec{position:relative;z-index:1;padding:80px 52px 0;max-width:1400px;margin:0 auto}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);margin-bottom:48px}
+.review-card{
+  background:var(--bg);padding:24px;
+  transition:background .25s;position:relative;overflow:hidden;
+}
+.review-card:hover{background:var(--bg2)}
+.review-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,25,44,.3),transparent);opacity:0;transition:opacity .3s}
+.review-card:hover::before{opacity:1}
+.review-stars{color:var(--red);font-size:13px;margin-bottom:10px;letter-spacing:2px}
+.review-text{font-size:13px;color:#aaa;line-height:1.6;margin-bottom:16px;font-style:italic}
+.review-text::before{content:'"';color:var(--red);font-size:20px;line-height:0;vertical-align:-6px;margin-right:3px}
+.review-text::after{content:'"';color:var(--red);font-size:20px;line-height:0;vertical-align:-6px;margin-left:3px}
+.review-author{display:flex;align-items:center;gap:10px}
+.review-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--bg3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--red);
+  flex-shrink:0;
+}
+.review-name{font-family:'DM Mono',monospace;font-size:11px;color:var(--white);letter-spacing:1px}
+.review-server{font-family:'DM Mono',monospace;font-size:9px;color:var(--grey);letter-spacing:1px;text-transform:uppercase}
+
+/* proof screenshots */
+.proof-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--grey);text-transform:uppercase;margin-bottom:16px}
+.screenshots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-bottom:80px}
+.ss-item{
+  background:var(--bg2);border:1px solid var(--border);
+  overflow:hidden;position:relative;cursor:pointer;
+  transition:border-color .25s,transform .25s;
+  aspect-ratio:16/10;
+}
+.ss-item:hover{border-color:var(--red-border);transform:scale(1.02);z-index:2}
+.ss-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.9);transition:filter .25s}
+.ss-item:hover img{filter:brightness(1)}
+.ss-badge{
+  position:absolute;bottom:8px;left:8px;
+  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;
+  background:rgba(0,0,0,.8);color:var(--red);
+  padding:3px 8px;text-transform:uppercase;border:1px solid var(--red-border);
+}
+
+/* scan proof cards */
+.scan-proofs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border);margin-bottom:48px}
+.scan-card{background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:14px;transition:background .25s}
+.scan-card:hover{background:var(--bg2)}
+.scan-card-top{display:flex;align-items:center;justify-content:space-between}
+.scan-game{font-family:'DM Mono',monospace;font-size:11px;color:var(--white);letter-spacing:1px}
+.scan-result{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;padding:4px 10px;border:1px solid;text-transform:uppercase}
+.scan-result.legit{color:#22c55e;border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.06)}
+.scan-tags{display:flex;flex-wrap:wrap;gap:6px}
+.stag{font-family:'DM Mono',monospace;font-size:9px;color:var(--grey);border:1px solid var(--border);padding:3px 8px;letter-spacing:.5px}
+.stag.warn{color:#f59e0b;border-color:rgba(245,158,11,.25)}
+.scan-note{font-size:12px;color:var(--grey);line-height:1.5;font-style:italic}
+.scan-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);margin-top:auto}
+.scan-src{font-family:'DM Mono',monospace;font-size:9px;color:var(--grey);letter-spacing:1px;text-transform:uppercase}
+.scan-clean{font-family:'DM Mono',monospace;font-size:9px;color:#22c55e;letter-spacing:1px}
+.scan-ring-wrap{display:flex;justify-content:center;padding:8px 0}
+.scan-ring{
+  width:70px;height:70px;border-radius:50%;
+  background:conic-gradient(#22c55e 100%, var(--border) 0);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.scan-ring::before{content:'';position:absolute;inset:8px;border-radius:50%;background:var(--bg)}
+.scan-ring span{position:relative;z-index:1;font-family:'DM Mono',monospace;font-size:12px;font-weight:700;color:#22c55e}
+/* chat bubbles */
+.chat-bubbles{display:flex;flex-direction:column;gap:6px}
+.bubble{
+  padding:8px 12px;border-radius:2px;font-size:12px;line-height:1.4;
+  background:var(--bg3);color:#bbb;max-width:80%;
+  border-left:2px solid var(--red);
+}
+.bubble.other{align-self:flex-end;border-left:none;border-right:2px solid var(--grey2);color:var(--grey)}
+.discord-cta{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+  padding:32px;background:rgba(88,101,242,.06);border:1px solid rgba(88,101,242,.2);
+  margin-bottom:80px;
+}
+.discord-cta-left h3{font-size:18px;font-weight:800;color:var(--white);margin-bottom:4px}
+.discord-cta-left p{font-family:'DM Mono',monospace;font-size:11px;color:var(--grey);letter-spacing:.5px}
+.discord-big-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 32px;background:#5865F2;color:#fff;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:background .2s,transform .15s;flex-shrink:0;
+}
+.discord-big-btn:hover{background:#4752c4;transform:translateY(-1px)}
+
+.col2{grid-column:span 2}
+@media(max-width:900px){.col2{grid-column:span 1}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){nav{padding:0 20px}.section,.servers-sec,.proof-sec{padding-left:20px;padding-right:20px}footer{padding:20px}}
+</style>
+</head>
+<body>
+
+<!-- ═══ INTRO SCREEN ═══════════════════════════ -->
+<div id="intro">
+  <div class="intro-logo">
+    <span class="n">nova</span><span class="x-letter">X</span>
+  </div>
+  <div class="intro-tagline">Premium Software &amp; Firmware</div>
+  <div class="intro-bar-wrap">
+    <div class="intro-bar"></div>
+  </div>
+  <div class="intro-flash"></div>
+</div>
+
+<!-- background glow -->
+<div class="bg-glow"></div>
+
+<!-- ═══ NAV ════════════════════════════════════ -->
+<nav>
+  <div class="logo">
+    <span class="nova-part">nova</span><span class="x-part">X</span>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="#firmware">Firmware</a>
+    <a class="nav-link" href="#public">Public</a>
+    <a class="nav-link" href="#private">Private</a>
+    <a class="nav-link" href="#servers">Servers</a>
+    <a class="nav-link" href="#proof">Proof</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="https://discord.gg/EexnfSmJC5" target="_blank" class="discord-nav-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Discord
+    </a>
+    <div class="nav-status"><div class="pulse-dot"></div>Shop Online</div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">Premium Software &amp; Firmware</div>
+  <h1 class="hero-h1">
+    <span class="nova">NOVA</span>
+    <span class="nx">X</span>
+  </h1>
+  <p class="hero-sub">Undetected · Streamproof · No Trace · <b>Lifetime</b></p>
+  <div class="hero-btns">
+    <button class="btn-red" onclick="document.getElementById('firmware').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+    <button class="btn-out" onclick="document.getElementById('servers').scrollIntoView({behavior:'smooth'})">Bypassed Servers</button>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    <div class="scroll-txt">Scroll</div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══════════════════════════════════ -->
+<div class="stats">
+  <div class="stat rv"><span class="sn r">5+</span><span class="sl">Bypassed Servers</span></div>
+  <div class="stat rv"><span class="sn">100%</span><span class="sl">Undetected</span></div>
+  <div class="stat rv"><span class="sn">W10/11</span><span class="sl">Alle Versionen</span></div>
+  <div class="stat rv"><span class="sn r">PayPal</span><span class="sl">Friends &amp; Family</span></div>
+</div>
+
+<!-- ═══ FIRMWARE ════════════════════════════════ -->
+<section class="section" id="firmware">
+  <div class="sec-head rv">
+    <span class="sec-num">01</span>
+    <span class="sec-title">Firmware</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="grid">
+
+    <div class="card rv">
+      <div class="card-bar"></div>
+      <div class="card-body">
+        <div class="card-top"><div class="card-icon">🎮</div><div class="tag tag-fw">Lifetime</div></div>
+        <div class="card-name">GTA Firmware</div>
+        <div class="card-sub">Custom Firmware · Clean Registry</div>
+        <div class="feats">
+          <div class="feat">1:1 Custom Firmware im Geräte-Manager</div>
+          <div class="feat">Keine Spuren in regedit — 100% clean</div>
+          <div class="feat">Lifetime Lizenz</div>
+          <div class="feat">Zahlung: PayPal F&amp;F</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div><div class="pl">Preis</div><div class="pn">85<span class="c">€</span></div></div>
+        <button class="buy-btn" onclick="openModal('GTA Firmware','85','Custom Firmware 1:1 im Geräte-Manager. Keine Spuren in regedit — 100% clean. Lifetime.')"><span>Kaufen</span></button>
+      </div>
+    </div>
+
+    <div class="card rv">
+      <div class="card-bar"></div>
+      <div class="card-body">
+        <div class="card-top"><div class="card-icon">💾</div><div class="tag tag-fw">Lifetime</div></div>
+        <div class="card-name">75T Firmware</div>
+        <div class="card-sub">Custom Firmware · Clean Registry</div>
+        <div class="feats">
+          <div class="feat">1:1 Custom Firmware im Geräte-Manager</div>
+          <div class="feat">Keine Spuren in regedit — 100% clean</div>
+          <div class="feat">Lifetime Lizenz</div>
+          <div class="feat">Zahlung: PayPal F&amp;F</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div><div class="pl">Preis</div><div class="pn">75<span class="c">€</span></div></div>
+        <button class="buy-btn" onclick="openModal('75T Firmware','75','Custom Firmware 1:1 im Geräte-Manager. Keine Spuren in regedit — 100% clean. Lifetime.')"><span>Kaufen</span></button>
+      </div>
+    </div>
+
+    <div class="card rv">
+      <div class="card-bar"></div>
+      <div class="card-body">
+        <div class="card-top"><div class="card-icon">💿</div><div class="tag tag-fw">Lifetime</div></div>
+        <div class="card-name">35T Firmware</div>
+        <div class="card-sub">Custom Firmware · Clean Registry</div>
+        <div class="feats">
+          <div class="feat">1:1 Custom Firmware im Geräte-Manager</div>
+          <div class="feat">Keine Spuren in regedit — 100% clean</div>
+          <div class="feat">Lifetime Lizenz</div>
+          <div class="feat">Zahlung: PayPal F&amp;F</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div><div class="pl">Preis</div><div class="pn">35<span class="c">€</span></div></div>
+        <button class="buy-btn" onclick="openModal('35T Firmware','35','Custom Firmware 1:1 im Geräte-Manager. Keine Spuren in regedit — 100% clean. Lifetime.')"><span>Kaufen</span></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PUBLIC ══════════════════════════════════ -->
+<section class="section" id="public">
+  <div class="sec-head rv">
+    <span class="sec-num">02</span>
+    <span class="sec-title">novaX Public · External</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="grid">
+
+    <div class="card rv col2">
+      <div class="card-bar"></div>
+      <div class="card-body">
+        <div class="card-top"><div class="card-icon">👁️</div><div class="tag tag-pub">Public External</div></div>
+        <div class="card-name">Public External</div>
+        <div class="card-sub">External Software + Hider · Wähle deine Laufzeit</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div class="feats">
+            <div class="feat">Windows 10 &amp; 11 — alle Versionen</div>
+            <div class="feat">Alle CPU/GPU Konfigurationen</div>
+            <div class="feat">External Software + Hider</div>
+            <div class="feat">No Logs / No Trace Generation</div>
+          </div>
+          <div class="feats">
+            <div class="feat">Undetected — alle Scanner &amp; Manual Checks</div>
+            <div class="feat">Undetected Inject Method</div>
+            <div class="feat">Streamproof Nvidia/AMD</div>
+            <div class="feat">Zahlung: PayPal F&amp;F</div>
+          </div>
+        </div>
+        <div class="tiers" id="pubTiers">
+          <div class="tier sel" data-price="25" data-label="Public External — 1 Monat" onclick="selTier(this,'pubTiers','pubP')">
+            <div class="tier-d">1 Monat</div><div class="tier-p">25<span> €</span></div>
+          </div>
+          <div class="tier" data-price="40" data-label="Public External — 3 Monate" onclick="selTier(this,'pubTiers','pubP')">
+            <div class="tier-d">3 Monate</div><div class="tier-p">40<span> €</span></div>
+          </div>
+          <div class="tier" data-price="55" data-label="Public External — 6 Monate" onclick="selTier(this,'pubTiers','pubP')">
+            <div class="tier-d">6 Monate</div><div class="tier-p">55<span> €</span></div>
+          </div>
+          <div class="tier" data-price="80" data-label="Public External — Lifetime" onclick="selTier(this,'pubTiers','pubP')">
+            <div class="tier-d">Lifetime</div><div class="tier-p">80<span> €</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div><div class="pl">Ausgewählt</div><div class="pn" id="pubP">25<span class="c">€</span></div></div>
+        <button class="buy-btn" onclick="buyTier('pubTiers','External Software + Hider. Windows 10 & 11. No Logs, Undetected, Streamproof Nvidia/AMD.')"><span>Kaufen</span></button>
+      </div>
+    </div>
+
+    <div class="card rv">
+      <div class="card-bar" style="background:linear-gradient(90deg,#f5a623,rgba(245,166,35,.3))"></div>
+      <div class="card-body">
+        <div class="card-top"><div class="card-icon">⭐</div><div class="tag tag-hot">Best Value</div></div>
+        <div class="card-name">Public External</div>
+        <div class="card-sub" style="color:#f5a623">Lifetime + Private Inject</div>
+        <div class="card-desc">Lifetime-Lizenz inkl. exklusiver Private Inject Method — das ultimative Public-Paket.</div>
+        <div class="feats">
+          <div class="feat">Alle Public Features inklusive</div>
+          <div class="feat">Private Inject Method inklusive</div>
+          <div class="feat">Lifetime Lizenz</div>
+          <div class="feat">Zahlung: PayPal F&amp;F</div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div><div class="pl">Preis</div><div class="pn" style="color:#f5a623">100<span class="c">€</span></div></div>
+        <button class="buy-btn gold" onclick="openModal('Public External — Lifetime + Private Inject','100','Lifetime + Private Inject Method. Windows 10 & 11, alle CPU/GPU. No Logs, Undetected, Streamproof.')"><span>Kaufen</span></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PRIVATE ═════════════════════════════════ -->
+<section class="section" id="private">
+  <div class="sec-head rv">
+    <span class="sec-num">03</span>
+    <span class="sec-title">novaX Private · External</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="grid">
+
+    <div class="card rv">
+      <div class="card-bar"></div>
+      <div class="card-body">
+        <div class="card-top"><div class="card-icon">🔒</div><div class="tag tag-priv">Private · Lifetime</div></div>
+        <div class="card-name">Private External</div>
+        <div class="card-sub">Ultimate Hider · Crazy Inject Method</div>
+        <div class="card-desc">Exklusive Private Software mit Ultimate Hider. Crazy Inject — kein einziger Download auf deinem PC nötig.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:12px">PC Requirements</div>
+            <div class="feats">
+              <div class="feat">Windows 10 &amp; 11 (alle Builds)</div>
+              <div class="feat">Alle CPU &amp; GPU optimiert</div>
+              <div class="feat">Private External + Ultimate Hider</div>
+              <div class="feat">Undetected von Server Logs</div>
+              <div class="feat">100% Bypass — alle Scanner</div>
+              <div class="feat">Crazy Inject (kein Download nötig)</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--grey);text-transform:uppercase;margin-bottom:12px">Special Options</div>
+            <div class="feats">
+              <div class="feat dim">Insane UI</div>
+              <div class="feat dim">ESP + ESP Visible Check</div>
+              <div class="feat dim">Aimbot + Aimbot Visible Check</div>
+              <div class="feat dim">Custom Background</div>
+              <div class="feat dim">Cloud Config</div>
+              <div class="feat dim">Streamproof Nvidia/AMD + mehr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-foot">
+        <div><div class="pl">Lifetime</div><div class="pn r">100<span class="c">€</span></div></div>
+        <button class="buy-btn" onclick="openModal('Private External — Lifetime','100','Private External + Ultimate Hider. Crazy Inject (kein PC-Download nötig). 100% Bypass, ESP, Aimbot, Cloud Config, Streamproof. Lifetime.')"><span>Kaufen</span></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SERVERS ══════════════════════════════════ -->
+<div class="section servers-sec" id="servers" style="padding-bottom:60px">
+  <div class="sec-head rv">
+    <span class="sec-num">04</span>
+    <span class="sec-title">Bypassed Servers</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="chips rv">
+    <a class="chip" href="https://discord.gg/Shootgg" target="_blank"><div class="chip-dot"></div>SHOOTGG</a>
+    <a class="chip" href="https://discord.gg/crimelife" target="_blank"><div class="chip-dot"></div>CRIMELIFE</a>
+    <a class="chip" href="https://discord.gg/dtf" target="_blank"><div class="chip-dot"></div>DTF</a>
+    <a class="chip" href="https://discord.gg/pruda" target="_blank"><div class="chip-dot"></div>PRUDA</a>
+    <a class="chip" href="https://discord.gg/strada-roleplay" target="_blank"><div class="chip-dot"></div>STRADA ROLEPLAY</a>
+  </div>
+</div>
+
+<!-- ═══ PROOF / REVIEWS ══════════════════════════ -->
+<div class="proof-sec" id="proof">
+  <div class="sec-head rv">
+    <span class="sec-num">05</span>
+    <span class="sec-title">Proof &amp; Reviews</span>
+    <div class="sec-line"></div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews-grid">
+    <div class="review-card rv">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Omggg Scan is jz fertig — Amk 46 min Scan. Manuelle. clean.</div>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div><div class="review-name">Kunde #1</div><div class="review-server">FiveM · Bypassed</div></div>
+      </div>
+    </div>
+    <div class="review-card rv">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Legit result auf Napse nach dem Scan. Kein einziger Flag. Einfach krass wie clean das ist.</div>
+      <div class="review-author">
+        <div class="review-avatar">T</div>
+        <div><div class="review-name">Kunde #2</div><div class="review-server">FiveM · Napse Scan</div></div>
+      </div>
+    </div>
+    <div class="review-card rv">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">100% Limpo. Nenhuma indicação presente. Scan zeigt grünen Ring — alles sauber, kein Antivirus hit.</div>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div><div class="review-name">Kunde #3</div><div class="review-server">FiveM · Manual Check</div></div>
+      </div>
+    </div>
+    <div class="review-card rv">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Private Inject läuft smooth, kein Download auf dem PC nötig gewesen. Crazy wie die das hinkriegen.</div>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div><div class="review-name">Kunde #4</div><div class="review-server">Private External</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCAN SCREENSHOTS — styled as real scan cards -->
+  <div class="proof-label">// Echte Scan Results — Verified</div>
+  <div class="scan-proofs">
+
+    <div class="scan-card rv">
+      <div class="scan-card-top">
+        <div class="scan-game">🎮 FiveM</div>
+        <div class="scan-result legit">✓ Legit</div>
+      </div>
+      <div class="scan-tags">
+        <span class="stag">Overview (0)</span>
+        <span class="stag warn">Warnings (1)</span>
+        <span class="stag">Suspicious (7)</span>
+        <span class="stag">Antivirus (0)</span>
+        <span class="stag">My Strings (0)</span>
+      </div>
+      <div class="scan-note">System reinstalled 24 hours ago</div>
+      <div class="scan-footer"><span class="scan-src">Napse · FiveM Scanner</span><span class="scan-clean">✓ CLEAN</span></div>
+    </div>
+
+    <div class="scan-card rv">
+      <div class="scan-card-top">
+        <div class="scan-game">🎮 FiveM</div>
+        <div class="scan-result legit">✓ Legit</div>
+      </div>
+      <div class="scan-tags">
+        <span class="stag">Overview (0)</span>
+        <span class="stag warn">Warnings (6)</span>
+        <span class="stag warn">Suspicious (5)</span>
+        <span class="stag">Antivirus (0)</span>
+        <span class="stag">Unsigned Files (24)</span>
+      </div>
+      <div class="scan-note">Alle kritischen Kategorien: 0 Flags</div>
+      <div class="scan-footer"><span class="scan-src">Napse · Manual Check</span><span class="scan-clean">✓ CLEAN</span></div>
+    </div>
+
+    <div class="scan-card rv">
+      <div class="scan-card-top">
+        <div class="scan-game">🔍 Anti-Cheat Scan</div>
+        <div class="scan-result legit">✓ Limpo</div>
+      </div>
+      <div class="scan-ring-wrap">
+        <div class="scan-ring">
+          <span>100%</span>
+        </div>
+      </div>
+      <div class="scan-note">Nenhuma indicação presente. Scanner: 0 Anomalien.</div>
+      <div class="scan-footer"><span class="scan-src">AC Scanner · Germany</span><span class="scan-clean">✓ 100% CLEAN</span></div>
+    </div>
+
+    <div class="scan-card rv">
+      <div class="scan-card-top">
+        <div class="scan-game">💬 Kundennachricht</div>
+        <div class="scan-result legit">✓ Bestätigt</div>
+      </div>
+      <div class="chat-bubbles">
+        <div class="bubble">Omggg</div>
+        <div class="bubble other">?</div>
+        <div class="bubble">Scan is jz fertig<br>Amk 46 min Scan</div>
+        <div class="bubble other">Manuelle</div>
+        <div class="bubble">clean</div>
+      </div>
+      <div class="scan-footer"><span class="scan-src">Discord DM · Echte Konversation</span><span class="scan-clean">✓ VERIFIED</span></div>
+    </div>
+
+  </div>
+
+  <!-- DISCORD CTA -->
+  <div class="discord-cta rv">
+    <div class="discord-cta-left">
+      <h3>Fragen? Wir sind auf Discord.</h3>
+      <p>Support · Proof · Beratung — tritt unserem Server bei und schreib uns direkt.</p>
+    </div>
+    <a href="https://discord.gg/EexnfSmJC5" target="_blank" class="discord-big-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Discord beitreten
+    </a>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ══════════════════════════════════ -->
+<footer>
+  <div class="fl"><span class="n2">nova</span><span class="x2">X</span></div>
+  <div class="ft">© 2025 novaX · PayPal Friends &amp; Family · Automatischer Shop</div>
+</footer>
+
+<!-- ═══ MODAL ════════════════════════════════════ -->
+<div class="overlay" id="overlay" onclick="closeOv(event)">
+  <div class="modal">
+    <div class="modal-rl"></div>
+    <div id="mIn"></div>
+  </div>
+</div>
+
+<script>
+const PP = 'sirmelhor';
+
+// ── INTRO ──────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('intro').classList.add('hide');
+  }, 2700);
+});
+
+// ── SCROLL REVEAL ──────────────────────────────
+const obs = new IntersectionObserver(
+  es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis') }),
+  {threshold: .08}
+);
+document.querySelectorAll('.rv').forEach((el,i) => {
+  el.style.transitionDelay = `${i * 35}ms`;
+  obs.observe(el);
+});
+document.querySelectorAll('.card').forEach((c,i) => c.style.transitionDelay = `${i*50}ms`);
+
+// ── STAT COUNTER ANIMATION ─────────────────────
+const statObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    const txt = el.textContent;
+    const num = parseFloat(txt);
+    if(isNaN(num)) return;
+    const suffix = txt.replace(/[\d.]/g,'');
+    let start = 0, dur = 1200, startTime = null;
+    const step = ts => {
+      if(!startTime) startTime = ts;
+      const prog = Math.min((ts-startTime)/dur, 1);
+      const ease = 1 - Math.pow(1-prog, 3);
+      el.textContent = (num < 10 ? (ease*num).toFixed(0) : Math.round(ease*num)) + suffix;
+      if(prog < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    statObs.unobserve(el);
+  });
+}, {threshold: .5});
+document.querySelectorAll('.sn').forEach(el => statObs.observe(el));
+
+// ── TIER SELECT ────────────────────────────────
+function selTier(el, gid, pid) {
+  document.querySelectorAll(`#${gid} .tier`).forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById(pid).innerHTML = el.dataset.price + '<span class="c">€</span>';
+}
+function buyTier(gid, desc) {
+  const s = document.querySelector(`#${gid} .tier.sel`);
+  if(s) openModal(s.dataset.label, s.dataset.price, desc);
+}
+
+// ── MODAL ──────────────────────────────────────
+let _c = {};
+function openModal(name, price, desc) {
+  _c = {name, price, desc};
+  document.getElementById('mIn').innerHTML = `
+    <div class="mhead">
+      <div class="mtitle">${name}</div>
+      <button class="mclose" onclick="closeModal()">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="mprice">${price}<span> €</span></div>
+      <div class="mdesc">${desc}</div>
+      <label class="ilbl">E-Mail für Download-Link</label>
+      <input id="bEmail" class="minput" type="email" placeholder="deine@email.de"/>
+      <div class="ffbox">
+        <div class="ffbox-t">🅿 Anleitung — Friends &amp; Family</div>
+        <ol class="ffsteps">
+          <li><em>1</em>Klicke unten auf "Mit PayPal zahlen" — PayPal öffnet sich.</li>
+          <li><em>2</em>In PayPal wähle <strong style="color:#fff">"Freunde &amp; Familie"</strong> — NICHT "Waren &amp; Dienstleistungen".</li>
+          <li><em>3</em>Betrag &amp; Empfänger sind vorausgefüllt. Zahlung absenden.</li>
+          <li><em>4</em>Download-Link kommt nach Bestätigung per E-Mail.</li>
+        </ol>
+        <div class="ffwarn">⚠ Nur Friends &amp; Family akzeptiert. Andere Zahlungen werden abgelehnt.</div>
+      </div>
+      <button class="ppbtn" onclick="doPay()">🅿 MIT PAYPAL F&amp;F ZAHLEN</button>
+      <div class="mnote">Kein Käuferschutz · Download nach manueller Bestätigung</div>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function doPay() {
+  const em = document.getElementById('bEmail').value.trim();
+  if(!em || !em.includes('@')) {
+    const i = document.getElementById('bEmail');
+    i.style.borderBottomColor = 'var(--red)';
+    i.style.boxShadow = '0 4px 20px rgba(232,25,44,.1)';
+    i.focus(); return;
+  }
+  window.open(`https://www.paypal.com/paypalme/${PP}/${_c.price}`, '_blank');
+  document.getElementById('mIn').innerHTML = `
+    <div class="succ">
+      <div class="si">✅</div>
+      <div class="st">Zahlung Gesendet?</div>
+      <div class="ss">
+        Sobald deine <strong style="color:#0085cc">Friends &amp; Family</strong> Zahlung eingegangen ist,<br>
+        senden wir den Download-Link an:<br><br>
+        <strong style="color:var(--red)">${em}</strong><br><br>
+        <span style="color:rgba(232,25,44,.4);font-size:11px">⚠ Stelle sicher, dass du "Freunde &amp; Familie" gewählt hast.</span>
+      </div>
+      <button class="bback" onclick="closeModal()">← Zurück zum Shop</button>
+    </div>`;
+}
+
+function closeModal() { document.getElementById('overlay').classList.remove('open') }
+function closeOv(e) { if(e.target === document.getElementById('overlay')) closeModal() }
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal() });
+</script>
+</body>
+</html>
